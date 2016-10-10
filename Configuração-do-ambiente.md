@@ -160,6 +160,7 @@ Renomeie o arquivo indicado template:
 Formate o sistema de arquivo criado, com o usuário hduser e na raiz do terminal: 
 
 `hadoop namenode –format`
+
 Caso o comando não seja reconhecido, entre na pasta do hadoop e digite: 
 
 `bin/hadoop namenode -format`
@@ -167,23 +168,22 @@ Caso o comando não seja reconhecido, entre na pasta do hadoop e digite:
 ###Inicialize o Hadoop
 
 Navegue para: `cd /usr/local/hadoop/sbin `
-Inicie os processos, como o Yarn, HDFS, DataNodes e NameNodes com o comando: **start-all.sh **
+Inicie os processos, como o Yarn, HDFS, DataNodes e NameNodes na pasta bin execute o comando: **start-all.sh** 
 Talvez pedirá senha para cada serviço iniciado, após isso verifique se os serviços foram iniciados com o comando: jps. Deverá aparecer algo como:
 
-**9026 NodeManager **
+**9026 NodeManager**
 
-**7348 NameNode **
+**7348 NameNode**
 
-**9766 Jps **
+**9766 Jps**
 
-**8887 ResourceManager **
+**8887 ResourceManager**
 
-**7507 DataNode **
+**7507 DataNode**
 
 Também é possível verificar pelo localhost, vá no seu navegador e entre no endereço: http://localhost:50070/
 
-##Teste
-Testando o funcionamento do Hadoop
+##Pseudo Distribuído 
 
 
 
