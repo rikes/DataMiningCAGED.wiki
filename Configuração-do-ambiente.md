@@ -56,6 +56,7 @@ Arquivos que serão modificados:
 5. `/usr/local/hadoop/etc/hadoop/mapred-site.xml.template`
 
 > Bashrc
+
 Este comando adiciona os endereços e atalhos do hadoop. Adicione ao fim da linha: 
 
 `sudo nano ~/.bashrc`
@@ -75,6 +76,114 @@ export HADOOP_OPTS="-Djava.library.path=$HADOOP_INSTALL/lib"
 
 > hadoop-env.sh
 
+`sudo nano /usr/local/hadoop/etc/hadoop/hadoop-env.sh`
+
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+
+> hdfs-site.xml
+
+Precisamos configurar cada host no cluster. Vamos especificar os diretórios do nameNode e dataNode no host. Vamos criar as pastas com eles: 
+
+`sudo mkdir -p /usr/local/hadoop_store/hdfs/namenode `
+`sudo mkdir -p /usr/local/hadoop_store/hdfs/datanode `
+`sudo chown -R hduser:hadoop /usr/local/hadoop_store`
+
+Agora editamos o arquivo hdfs-site.xml: 
+
+`sudo nano /usr/local/hadoop/etc/hadoop/hdfs-site.xml`
+
+<configuration> 
+ <property> 
+  <name>dfs.replication</name> 
+  <value>1</value> 
+  <description>Default block replication. 
+  The actual number of replications can be specified when the file is created. 
+  The default is used if replication is not specified in create time. 
+  </description> 
+ </property> 
+ <property> 
+   <name>dfs.namenode.name.dir</name> 
+   <value>file:/usr/local/hadoop_store/hdfs/namenode</value> 
+ </property> 
+ <property> 
+   <name>dfs.datanode.data.dir</name> 
+   <value>file:/usr/local/hadoop_store/hdfs/datanode</value> 
+ </property> 
+</configuration>
+
+> core-site.xml
+
+Crie um diretório tmp e dê permissões a ele: 
+
+`sudo mkdir -p /app/hadoop/tmp `
+`sudo chown hduser:hadoop /app/hadoop/tmp `
+
+Agora mude o arquivo core:
+
+`sudo nano /usr/local/hadoop/etc/hadoop/core-site.xml `
+
+<configuration> 
+ <property> 
+  <name>hadoop.tmp.dir</name> 
+  <value>/app/hadoop/tmp</value> 
+  <description>A base for other temporary directories.</description> 
+ </property> 
+ <property> 
+  <name>fs.default.name</name> 
+  <value>hdfs://localhost:54310</value> 
+  <description>The name of the default file system.  A URI whose 
+  scheme and authority determine the FileSystem implementation.  The 
+  uri's scheme determines the config property (fs.SCHEME.impl) naming 
+  the FileSystem implementation class.  The uri's authority is used to 
+  determine the host, port, etc. for a filesystem.</description> 
+ </property> 
+</configuration>
+
+> mapred-site.xml.template
+
+Renomeie o arquivo indicado template: 
+
+`cp /usr/local/hadoop/etc/hadoop/mapred-site.xml.template /usr/local/hadoop/etc/hadoop/mapred-site.xml `
+
+`sudo nano /usr/local/hadoop/etc/hadoop/mapred-site.xml `
+
+<configuration> 
+ <property> 
+  <name>mapred.job.tracker</name> 
+  <value>localhost:54311</value> 
+  <description>The host and port that the MapReduce job tracker runs  at.  If "local", then jobs are run in-process as a single map  and reduce task. 
+  </description> 
+ </property> 
+</configuration>
+
+###Formatar sistema de arquivos Hadoop 
+Formate o sistema de arquivo criado, com o usuário hduser e na raiz do terminal: 
+
+`hadoop namenode –format`
+Caso o comando não seja reconhecido, entre na pasta do hadoop e digite: 
+
+`bin/hadoop namenode -format`
+
+###Inicialize o Hadoop
+
+Navegue para: `cd /usr/local/hadoop/sbin `
+Inicie os processos, como o Yarn, HDFS, DataNodes e NameNodes com o comando: **start-all.sh **
+Talvez pedirá senha para cada serviço iniciado, após isso verifique se os serviços foram iniciados com o comando: jps. Deverá aparecer algo como:
+
+**9026 NodeManager **
+
+**7348 NameNode **
+
+**9766 Jps **
+
+**8887 ResourceManager **
+
+**7507 DataNode **
+
+Também é possível verificar pelo localhost, vá no seu navegador e entre no endereço: http://localhost:50070/
+
+##Teste
+Testando o funcionamento do Hadoop
 
 
 
