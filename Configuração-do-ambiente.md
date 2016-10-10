@@ -183,7 +183,59 @@ Talvez pedirá senha para cada serviço iniciado, após isso verifique se os ser
 
 Também é possível verificar pelo localhost, vá no seu navegador e entre no endereço: http://localhost:50070/
 
-##Pseudo Distribuído 
+##Modo Distribuído
+O Hadoop trabalha em uma arquitetura do tipo "Mestre x Escravo", normalmente uma máquina do cluster é designada como _NameNode_ e a outra máquina como _JobTracker_, estes são os reais "nós mestres". O restante das máquinas do cluster, tanto os _DataNodes_ como os _TaskTracker_ são os "nós escravos".
+
+###Configuração de Ip's
+Em nosso exemplo teremos três máquinas, uma com master e dois slaves. Verifique os ip's de suas máquinas e mude conforme seu caso.
+
+1. Edite o arquivo /etc/hosts/ no nó master;
+`127.0.0.1 master`
+`192.168.2.11 slave-1`
+`192.168.2.12 slave-2`
+
+2. Verifique a configuração nas máquinas:
+`sudo hostname -f`
+
+3. Edite o arquivo /etc/hosts/ nas máquinas escravas;
+`192.168.2.10 master`
+`127.0.0.1 slave-1`
+`192.168.2.12 slave-2`
+
+4. Verifique a configuração em casa slave;
+`hostname -f`
+
+5. Configure o ssh para que possa ser autorizado a troca de dados no cluster. Dando permissão para que elas possam se conectar.
+Replique os comandos abaixos em casa máquina do cluster:
+
+`# ssh-keygen -t rsa `
+`# ssh-copy-id -i ~/.ssh/id_rsa.pub [hduser]@master `
+`# ssh-copy-id -i ~/.ssh/id_rsa.pub [hduser]@slave-1 `
+`# ssh-copy-id -i ~/.ssh/id_rsa.pub [hduser]@slave-2 `
+
+Cheque se a configuração foi executada com sucesso. Execute o comando abaixo e deverá logar nas máquinas sem a requisição de uma senha.
+
+\# ssh master 
+\# exit ( fazendo logout)
+\# ssh slave-1
+\# exit ( fazendo logout)
+\# ssh slave-2
+\# exit ( fazendo logout)
+
+
+
+
+
+
+
+***
+
+Referências:
+...
+
+
+
+
 
 
 
