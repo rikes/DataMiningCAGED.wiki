@@ -39,7 +39,7 @@ Nesta etapa será feito a instalação do SSH e criar certificados de autentica�
 ###Instalação do Hadoop
 A versão estável no dia que escrevi este documento é a versão 2.7.3, caso queira alterar insira o link no navegador removendo as duas últimas barras:
 
-1. Download: `wget http://mirrors.sonic.net/mirrors/apache/hadoop/common/hadoop-2.7.3/`
+1. Download: `wget http://mirrors.sonic.net/mirrors/apache/hadoop/common/hadoop-2.7.3/hadoop-2.7.3.tar.gz`
 2. Extração: `tar xvzf hadoop-2.7.3.tar.gz`
 3. Cria uma pasta hadoop: `sudo mkdir /usr/local/hadoop `
 4. Entre na pasta extraída **e** mova para uma pasta Hadoop: `sudo mv * /usr/local/hadoop`
