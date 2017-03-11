@@ -28,7 +28,7 @@ A Apache recomenda o uso da **JDK** oficial da Oracle ao invés da versão Open-
 ###Adicionando usuário dedicado ao Hadoop
 É recomendável criar um usuário próprio para manipulação do Hadoop.
 
-1. Crie um grupo de usuário:<br> `sudo addgroup hadoop Adding group`
+1. Crie um grupo de usuário:<br> `sudo addgroup hadoop`
 2. Crie o usuário _hduser_ e adicione no grupo Hadoop:<br> `sudo adduser --ingroup hadoop hduser`
 3. Adicione uma senha (recomendável)
 4. Adicione _hduser_ para o grupo de super usuários:<br> `sudo adduser --ingroup hadoop hduser`
