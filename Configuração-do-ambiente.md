@@ -152,7 +152,7 @@ Agora mude o arquivo core:<br>
 > mapred-site.xml.template
 
 Renomeie o arquivo indicado template:<br> 
-`cp /usr/local/hadoop/etc/hadoop/mapred-site.xml.template /usr/local/hadoop/etc/hadoop/mapred-site.xml `
+`cp /usr/local/hadoop/etc/hadoop/mapred-site.xml.template /usr/local/hadoop/etc/hadoop/mapred-site.xml`
 <br>
 `sudo nano /usr/local/hadoop/etc/hadoop/mapred-site.xml `
 
