@@ -9,21 +9,21 @@ _Hadoop_ é um sistema computacional distribuído que oferece agilidade na anál
 
 ###Instalando Java
 A instalação do Java se faz necessário já que o Hadoop usa a JVM como plataforma e execução de seus códigos.
-A Apache recomenda o uso da **JDK** oficial da Oracle ao invés da versão Open-Source **OpenJDK**. 
 
-1. Caso tenha o OpenJDK instalado, remova.<br> `sudo apt-get purge openjdk*`
-
-2. Adicione um repositório não oficial, mas confiável para efetuar o download do instalador da JDK.<br>
- `sudo add-apt-repository ppa:webupd8team/java`
  
-3. Atualiza os pacotes:<br> `sudo apt-get update`
+1. Atualiza os pacotes:<br> `sudo apt-get update`
 
-4. Instale a última versão do Java 8:<br> `sudo apt-get install oracle-java8-installer`
+2. Instale o Java OpenJDK: <br> `sudo apt-get install default-jdk`
 
 3. Verifique a instalação:<br> `java -version` 
 
-4. Verifique o caminho de sua instalação, será importante nos próximos passos:<br> 
- `update-alternatives --config java`
+4. Verifique o caminho de sua instalação:<br> `update-alternatives --config java`
+
+5. Configure o Java Home:<br> ´sudo nano /etc/environment´
+
+6. Adicione na última linha o local de instalação:<br> ´JAVA_HOME="/usr/lib/jvm/java-8-openjdk-amd64/"´
+
+7. Verifique se foi configurada com sucesso:<br> ´echo $JAVA_HOME´
 
 ###Adicionando usuário dedicado ao Hadoop
 É recomendável criar um usuário próprio para manipulação do Hadoop.
@@ -53,7 +53,7 @@ A versão estável no dia que escrevi este documento é a versão 2.7.3, caso qu
 5. Dê permissões da pasta ao usuário _hduser_:<br> `sudo chown -R hduser:hadoop /usr/local/hadoop`
 
 ###Modificando as configurações de arquivos do Hadoop
-Bom, eu uso o **nano**, mas você pode usar qualquer editor para salvar o arquivo. Precisamos do endereço do nosso java, no meu caso: **/usr/lib/jvm/java-8-oracle**. Então digite por exemplo nano + o arquivo. 
+Bom, eu uso o **nano**, mas você pode usar qualquer editor para salvar o arquivo. Precisamos do endereço do nosso java, no meu caso: **/usr/lib/jvm/java-8-openjdk-amd64**. Então digite por exemplo nano + o arquivo. 
 **OBS: Pode haver incompatibilidade com o formato do arquivo xml, é necessário
 retirar a '?' da tag inicial e fechar as tags.** 
 Arquivos que serão modificados:
@@ -69,9 +69,9 @@ Arquivos que serão modificados:
 Este comando adiciona os endereços e atalhos do hadoop. Adicione ao fim da linha:<br> 
 `sudo nano ~/.bashrc`
 
-```
+```xml
 \#HADOOP VARIABLES START
-export JAVA_HOME=/usr/lib/jvm/java-8-oracle
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 export HADOOP_INSTALL=/usr/local/hadoop
 export PATH=$PATH:$HADOOP_INSTALL/bin
 export PATH=$PATH:$HADOOP_INSTALL/sbin
@@ -83,12 +83,13 @@ export HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_INSTALL/lib/native
 export HADOOP_OPTS="-Djava.library.path=$HADOOP_INSTALL/lib"
 \#HADOOP VARIABLES END
 ```
+Recarregue o arquivo: ´source ~/.bashrc´
 
 > hadoop-env.sh
 
 `sudo nano /usr/local/hadoop/etc/hadoop/hadoop-env.sh`
 
-export JAVA_HOME=/usr/lib/jvm/java-8-oracle
+export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 
 > hdfs-site.xml
 
