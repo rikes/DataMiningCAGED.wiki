@@ -53,7 +53,9 @@ A versão estável no dia que escrevi este documento é a versão 2.7.3, caso qu
 5. Dê permissões da pasta ao usuário _hduser_:<br> `sudo chown -R hduser:hadoop /usr/local/hadoop`
 
 ###Modificando as configurações de arquivos do Hadoop
-Bom, eu uso o **nano**, mas você pode usar qualquer editor para salvar o arquivo. Precisamos do endereço do nosso java, no meu caso: **/usr/lib/jvm/java-8-openjdk-amd64**. Então digite por exemplo nano + o arquivo. 
+Bom, eu uso o **nano**, mas você pode usar qualquer editor para salvar o arquivo. Precisamos do endereço do nosso java, no meu caso: **/usr/lib/jvm/java-8-oracle**. Então digite por exemplo nano + o arquivo. 
+**OBS: Pode haver incompatibilidade com o formato do arquivo xml, é necessário
+retirar a '?' da tag inicial e fechar as tags.** 
 Arquivos que serão modificados:
 
 1. `~/.bashrc`
@@ -69,7 +71,7 @@ Este comando adiciona os endereços e atalhos do hadoop. Adicione ao fim da linh
 
 ```
 \#HADOOP VARIABLES START
-export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+export JAVA_HOME=/usr/lib/jvm/java-8-oracle
 export HADOOP_INSTALL=/usr/local/hadoop
 export PATH=$PATH:$HADOOP_INSTALL/bin
 export PATH=$PATH:$HADOOP_INSTALL/sbin
@@ -86,19 +88,19 @@ export HADOOP_OPTS="-Djava.library.path=$HADOOP_INSTALL/lib"
 
 `sudo nano /usr/local/hadoop/etc/hadoop/hadoop-env.sh`
 
-export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+export JAVA_HOME=/usr/lib/jvm/java-8-oracle
 
 > hdfs-site.xml
 
 Precisamos configurar cada host no cluster. Vamos especificar os diretórios do nameNode e dataNode no host. Vamos criar as pastas com eles: <br>
-`sudo mkdir -p /usr/local/hadoop_store/hdfs/namenode `
-`sudo mkdir -p /usr/local/hadoop_store/hdfs/datanode `
-`sudo chown -R hduser:hadoop /usr/local/hadoop_store`
+`sudo mkdir -p /usr/local/hadoop_store/hdfs/namenode `<br>
+`sudo mkdir -p /usr/local/hadoop_store/hdfs/datanode `<br>
+`sudo chown -R hduser:hadoop /usr/local/hadoop_store`<br>
 
 Agora editamos o arquivo hdfs-site.xml:<br>
 `sudo nano /usr/local/hadoop/etc/hadoop/hdfs-site.xml`
 
-```
+```xml
 <configuration> 
  <property> 
   <name>dfs.replication</name> 
@@ -121,29 +123,29 @@ Agora editamos o arquivo hdfs-site.xml:<br>
 > core-site.xml
 
 Crie um diretório tmp e dê permissões a ele: <br>
-`sudo mkdir -p /app/hadoop/tmp `
+`sudo mkdir -p /app/hadoop/tmp `<br>
 `sudo chown hduser:hadoop /app/hadoop/tmp `
 
 Agora mude o arquivo core:<br>
 `sudo nano /usr/local/hadoop/etc/hadoop/core-site.xml `
 
-```
-   <configuration> 
-     <property> 
-       <name>hadoop.tmp.dir</name>
-       <value>/app/hadoop/tmp</value>
-       <description>A base for other temporary directories.</description>
-     </property> 
-     <property> 
-       <name>fs.default.name</name>
-       <value>hdfs://localhost:54310</value>
-       <description>The name of the default file system.  A URI whose
-           scheme and authority determine the FileSystem implementation.  The
-           uri's scheme determines the config property (fs.SCHEME.impl) naming
-           the FileSystem implementation class.  The uri's authority is used to
-           determine the ``host, port, etc. for a filesystem.</description>
-     </property>
-   </configuration>
+```xml
+<configuration> 
+ <property> 
+  <name>hadoop.tmp.dir</name> 
+  <value>/app/hadoop/tmp</value> 
+  <description>A base for other temporary directories.</description> 
+ </property> 
+ <property> 
+  <name>fs.default.name</name> 
+  <value>hdfs://localhost:54310</value> 
+  <description>The name of the default file system.  A URI whose 
+	  scheme and authority determine the FileSystem implementation.  The 
+	  uri's scheme determines the config property (fs.SCHEME.impl) naming 
+	  the FileSystem implementation class.  The uri's authority is used to 
+	  determine the host, port, etc. for a filesystem.</description> 
+ </property> 
+</configuration>
 ```
 
 > mapred-site.xml.template
@@ -153,15 +155,17 @@ Renomeie o arquivo indicado template:<br>
 <br>
 `sudo nano /usr/local/hadoop/etc/hadoop/mapred-site.xml `
 
+```xml
 <configuration> 
  <property> 
   <name>mapred.job.tracker</name> 
   <value>localhost:54311</value> 
-  <description>The host and port that the MapReduce job tracker runs  at.  If "local", then jobs are run in-process as a single map  and reduce task. 
+  <description>The host and port that the MapReduce job tracker runs  at.  
+             If "local", then jobs are run in-process as a single map  and reduce task. 
   </description> 
  </property> 
 </configuration>
-
+```
 ###Formatar sistema de arquivos Hadoop 
 Formate o sistema de arquivo criado, com o usuário hduser e na raiz do terminal:<br> 
 `hadoop namenode –format`
