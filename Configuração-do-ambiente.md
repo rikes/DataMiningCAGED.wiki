@@ -1,14 +1,20 @@
-A configuração do ambiente se faz necessário para a execução de um sistema distribuído, para tal é recomendável a utilização de um sistema operacional Linux, a distro escolhida foi o Ubuntu 16.04 LTS.
-
+A instalação do Hadoop por conta própria em sua máquina linux, se faz algo custoso, mas necessário para entender desde o básico sobre ele. De modo alternativo você poderá utilizar-se de máquinas virtuais ou efetuar o download de um ambiente preparado oferecido pela Cloudera.
+Tenha coragem e se aventure nos próximos passos a seguir ;)
+Pré-requisitos:
+ - Ubuntu 16.04 LTS
+ - Hadoop 2.7.3
+ 
 # Hadoop
 
 _Hadoop_ é um sistema computacional distribuído que oferece agilidade na análise de arquivos extensos. Possui robustez contra falhas nos nodos do cluster através de serviços que monitoram os nodos(mestre e escravo) e a aplicação que manuseia os arquivos. 
+Antes de prosseguirmos, certifique-se que seu ambiente esteja atualizado executando o seguinte comando:
 
+`sudo apt-get update && sudo apt-get upgrade`
 
 ## Modo Single-Node
 
 ### Instalando Java
-A instalação do Java se faz necessário já que o Hadoop usa a JVM como plataforma e execução de seus códigos.
+A instalação do Java se faz necessário já que o Hadoop usa a JVM como plataforma e execução de seus códigos.  Lembrando que o Ubuntu não tem mais o Oracle JDK em seus repositórios, por se tratar de um código proprietário, portanto, instalaremos a _OpenJDK_, uma versão recomendada no Wiki da [Apache](https://wiki.apache.org/hadoop/HadoopJavaVersions).
 
  
 1. Atualiza os pacotes:<br> `sudo apt-get update`
@@ -19,22 +25,21 @@ A instalação do Java se faz necessário já que o Hadoop usa a JVM como plataf
 
 4. Verifique o caminho de sua instalação:<br> `update-alternatives --config java`
 
-5. Configure o Java Home:<br> ´sudo nano /etc/environment´
+5. Configure o Java Home:<br> `sudo nano /etc/environment`
 
 6. Adicione na última linha o local de instalação:<br> `JAVA_HOME="/usr/lib/jvm/java-8-openjdk-amd64/" `
 
 7. Verifique se foi configurada com sucesso:<br>  `echo $JAVA_HOME`
 
 ### Adicionando usuário dedicado ao Hadoop
-É recomendável criar um usuário próprio para manipulação do Hadoop.
-
+De forma a garantir a execução dos serviços Hadoop é recomendável criar um usuário e grupo próprios para manipulação sua manipulação. Com este usuário será possível fazer conexões via SSH com outros nós contidos em um cluster Hadoop, porém sem acesso aos privilégios de um administrador, evitando danos ao sistema local.
 1. Crie um grupo de usuário:<br> `sudo addgroup hadoop`
 2. Crie o usuário _hduser_ e adicione no grupo Hadoop:<br> `sudo adduser --ingroup hadoop hduser`
 3. Adicione uma senha (recomendável)
 4. Adicione _hduser_ para o grupo de super usuários:<br> `sudo adduser hduser sudo`
 
 ### Instalar e configurar SSH
-Nesta etapa será feito a instalação do SSH e criar certificados de autenticação para o usuário.
+Nesta etapa será feito a instalação do SSH, a chave gerada deverá ser copiada para o arquivo _authorized_keys_.
 
 1. Instalação:<br> `sudo apt-get install ssh`
 2. Logue como _hduser_:<br> `su hduser`
@@ -43,8 +48,43 @@ Nesta etapa será feito a instalação do SSH e criar certificados de autentica�
 `cat $HOME/.ssh/id_rsa.pub >> $HOME/.ssh/authorized_keys`
 5. Cheque se o ssh está funcionando, a versão é exibida na tela:<br> `ssh localhost`
 
+## Desativando IPV6
+Nas primeiras versões do Hadoop havia conflitos graves com o protocolo IPV6, não encontrei uma nota oficial informando que este conflito teria sido resolvido e por vias das dúvidas considero como melhor opção sua desativação. 
+
+1. Instale o pacote _gksu_:<br> `sudo apt-get install gksu`
+2. Edite o arquivo _/etc/sysctl.conf_: <br> `gksu gedit /etc/sysctl.conf`
+3. Acrescente as linhas abaixo para desabilitá-lo: <br>
+``` vim
+net.ipv6.conf.all.disable_ipv6 = 1
+net.ipv6.conf.default.disable_ipv6 = 1
+net.ipv6.conf.lo.disable_ipv6 = 1
+```
+4. Reinicie o computador.
+5. Verifique a instalação, 0 habilitado e 1 desabilitado:<br> `cat /proc/sys/net/ipv6/conf/all/disable_ipv6`
+
+
 ### Instalação do Hadoop
-A versão estável no dia que escrevi este documento é a versão 2.7.3, caso queira alterar insira o link no navegador removendo as duas últimas barras:
+A versão estável no dia que escrevi este documento é a versão 2.7.3, caso queira alterar insira o link no navegador removendo as duas últimas barras.
+
+***
+Fugindo um pouco sobre a instalação, mas nem tanto, vamos falar um pouco sobre as definições de estruturas de diretório do Linux, que é essencial para seu funcionamento.
+
+Raiz:<br> 
+- _/etc_ é usado para armazenar arquivos de configuração;
+- _/home_ é utilizado para armazenar arquivos específicos do usuário.
+Aplicações:<br>
+- _/bin_ e _/sbin_ é usado para armazenar programas vitais para o sistema operacional;
+- _/usr/bin_ e _/usr/sbin_ é utilizado para programas não vitais do SO, porém utilizado por todo o sistema;
+- _/usr/local_ é usado para armazenar programas instalados localmente;
+- _/var_ é utilizado para armazenar dados dos programas.
+Fontes:<br>
+- _/opt_ é utilizado para armazenar programas não empacotados, ou seja, em sua maioria fontes; 
+- _/srv_ é utilizado para armazenar os serviços de sua aplicação. E é aqui que é recomendável a instalação dos pacotes baixados do Hadoop.
+
+Porém, como estamos criando um ambiente de teste, vamos em um primeiro momento criar e utilizar uma pasta em: _/usr/local/hadoop_. PAra mais detalhes e regras sobre o padrão e recomeçadões de diretórios visite a página do [Stack Exchange](http://unix.stackexchange.com/questions/tagged/directory).
+***
+
+A seguir os passos necessários para instalação do ambiente Hadoop.
 
 1. Download:<br> `wget http://mirrors.sonic.net/mirrors/apache/hadoop/common/hadoop-2.7.3/hadoop-2.7.3.tar.gz`
 2. Extração:<br> `tar xvzf hadoop-2.7.3.tar.gz`
@@ -167,8 +207,9 @@ Renomeie o arquivo indicado template:<br>
  </property> 
 </configuration>
 ```
-### Formatar sistema de arquivos Hadoop 
-Formate o sistema de arquivo criado, com o usuário hduser e na raiz do terminal:<br> 
+### Formatar sistema de arquivos Hadoop (NameNode)
+O último passo para podermos inicializar o Hadoop e a formatação do Namenode. Lembrando que o NameNode é responsável pelo HDFS:<br> 
+
 `hadoop namenode –format`
 
 Caso o comando não seja reconhecido, entre na pasta do hadoop e digite:<br>
@@ -176,10 +217,21 @@ Caso o comando não seja reconhecido, entre na pasta do hadoop e digite:<br>
 
 ### Inicialize o Hadoop
 
+Caso tenha configurando tudo certo até aqui, poderá inicializar e executar os _daemons_(software que executa em segundo plano e não exige entradas do usuário) do Hadoop. 
+Com o usuário hadoop será possível executar os comandos através de variáveis de ambiente:<br>
+```
+$HADOOP_HOME/sbin/start-dfs.sh
+$HADOOP_HOME/sbin/start-yarn.sh
+```
+
+Se a chave SSH for solicitada durante este processo basta digitar 'y' no terminal.
+Caso os comandos acima não funcionem algo deu errado em suas variáveis de ambiente, tente executar os seguintes passos:
+
 Navegue para:<br> `cd /usr/local/hadoop/sbin `
 
 Inicie os processos, como o Yarn, HDFS, DataNodes e NameNodes na pasta bin execute o comando: **start-all.sh** 
-Talvez pedirá senha para cada serviço iniciado, após isso verifique se os serviços foram iniciados com o comando: jps. Deverá aparecer algo como:
+
+Verifique se os serviços foram iniciados com o comando: _jps_. Deverá aparecer algo como:
 
 **9026 NodeManager**<br>
 **7348 NameNode**<br>
@@ -187,7 +239,7 @@ Talvez pedirá senha para cada serviço iniciado, após isso verifique se os ser
 **8887 ResourceManager**<br>
 **7507 DataNode**
 
-Também é possível verificar pelo localhost, vá no seu navegador e entre no endereço: http://localhost:50070/
+Também é possível verificar pelo localhost, vá no seu navegador e entre no endereço: http://localhost:50070/ e http://localhost:8088/
 
 ## Modo Distribuído
 O Hadoop trabalha em uma arquitetura do tipo "Mestre x Escravo", normalmente uma máquina do cluster é designada como _NameNode_ e a outra máquina como _JobTracker_, estes são os reais "nós mestres". O restante das máquinas do cluster, tanto os _DataNodes_ como os _TaskTracker_ são os "nós escravos".
@@ -238,7 +290,9 @@ Cheque se a configuração foi executada com sucesso. Execute o comando abaixo e
 
 Referências:
 ...
-
+https://wiki.apache.org/hadoop
+http://www.scratchtoskills.com/install-hadoop-2-7-2-on-ubuntu-15-10-single-node-cluster/
+Livro: Analítica de dados com Hadoop
 
 
 
