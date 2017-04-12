@@ -42,11 +42,71 @@ Será necessário instalar o pacote `venv`, em seguida usaremos o comando `pyven
 
 - Criamos o ambiente: <br> `pyvenv my_amb`
 
-- Podemos os arquivos criado e o tamanho da pasta: <br> `ls my_amb/ && du -csh`
+- Podemos ver os arquivos criado e o tamanho da pasta: <br> `ls my_amb/ && du -csh`
 
 - Para começar a utilizar este ambiente é necessário ativá-lo: <br> `source my_amb/bin/activate`
 
 
+## Anaconda
+
+Anaconda consiste em uma distribuição para Python, contém diversos pacotes pre-instalados, um gerenciador de pacote chamado _Conda_ e a IDE Spyder. Anaconda é uma excelente opção para cientistas de dados,  ela oferece uma plataforma completa _open-source_ de alto desempenho para Python, R e Scala. Além dos pacotes pré-instalados é possível instalar cerca de 720 pacotes utilizando seu gerenciador _Conda_. Anaconda é mantido e distribuído pela [Continuum](https://www.continuum.io) em todas as plataformas e atende tanto a versão 2.7 quanto a 3.X do Python.
+Além de possuir cerca de 70 pacotes em sua instalação (inclusive a NumPy), Anaconda também possui um ambiente virtual próprio, tendo as mesmas vantagens do pacote `venv`, além de outras pois estamos trabalhando em um ambiente desenvolvido e mantido por apenas uma organização.
+
+- Baixe o arquivo .SH de instalação do Conda no site da [Continuum](https://www.continuum.io/downloads)
+
+- Verifique a integridade do arquivo, deve ser igual ao listado na [documentação] (https://docs.continuum.io/anaconda/hashes/lin-3-64). <br> `md5sum Anaconda3-4.3.1-Linux-x86_64.sh`
+
+- Instale a partir do arquivo baixado: <br> `bash Anaconda3-4.3.1-Linux-x86_64.sh`
+
+- Ative a instalação no arquivo _.bashrc_:<br> `source ~/.bashrc`
+
+- Você pode ver todos os pacotes contidos no Anaconda com o comando: <br> `conda list`
+
+Como dito anteriormente Anaconda oferece um ambiente de virtual para você desenvolver de modo seguro seus projetos. Iremos criar um ambiente virtual nos passos seguintes com a versão mais recente do Python 3, mas você pode definir qual versão do Python 3 deseja.
+
+- Crie seu novo ambiente: <br> `conda create --name my_amb python=3`
+
+- Ative o ambiente: <br> `source activate my_amb`
+
+- Verifique a versão instalada: <br> `python --version`
+
+- Os arquivos criados ficam na pasta de `envs` onde foi instalado o Anaconda, podemos verificar este local com o seguinte comando: <br> `conda info --envs`
+
+- Navegando até está pasta podemos ver os arquivos criados e o tamanho da pasta: <br> `ls /home/henrique/anaconda3/envs/my_amb/ && du -csh`
+
+- Para adicionar pacotes como o NumPy podemos utilizar o seguinte comando: <br> `conda install --name my_amb numpy`
+
+- Caso queira remover algum ambiente criado você deverá sair deste ambiente para depois remove-lo: <br> `source deactivate` <br> `conda remove --name my_amb --all`
+
+## Jupyter Notebook 
+
+Jupyter Notebook já vem no pacote de instalação do Anaconda, o Jupyter oferece um ambiente riquíssimo para apresentação de textos, fomulários, fórmulas matemáticas, gráficos, códigos  ou qualquer outro tipo de mídia que um navegador pode interpretar. Ele é recomendável para usuários que desejam maximizar a exibição de seus resultados em um ambiente interativo e de certa forma divertida, considerado em uma tradução livre um Bloco de Anotações Jupyter.
+
+- Execute o Jupyter Notebook: <br> `jupyter notebook`
+
+- Execute sem abrir o mouse automaticamente: <br> `jupyter notebook --no-browser`
+
+Como dito, Jupyter oferece um ambiente moderno para exibição de diversos arquivos. Códigos em **LaTex** e **Markdown** por exemplo são amplamente aceitáveis.
+
+- Entramos no servidor que está rodando localmente.
+- Criamos um novo arquivo do tipo notebook **New -> Python3**
+- Mudamos a célula para Markdown  **Cell -> Cell Type -> Markdown**
+- Inserimos o exemplo abaixo e pressionamos **CRTL+ENTER**
+``` Latex
+# Equação simples
+
+Uma equação que eleva um número ao quadrado:
+$$ y = x^2$$
+
+where $x = 2$
+```
+- Podemos inserir novas linhas **Insert -> Insert Cell Below** ou no simbolo de `+`
+- Executando um novo código:<br>
+``` Python
+x = 2
+y = x*x
+print (y)
+```
 
 
 
