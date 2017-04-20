@@ -26,6 +26,13 @@ Lembrando que o Ubuntu não tem mais o Oracle JDK em seus repositórios, por se 
 
 Depois de instalar o Java 8 e os repositórios do Ubuntu, faremos o download do arquivo em seu [repositório](https://sourceforge.net/projects/pentaho/files/Data%20Integration/). O arquivo que obtemos é semelhante a este: _pdi-ce-7.0.0.0.25.zip_.
 
+1. Cria uma pasta para mover os arquivos de instalação:<br> `sudo mkdir /opt/pentaho` 
+
+2. Extraia o arquivo na pasta _opt/pentaho_:<br> `sudo unzip pdi-ce-7.0.0.0.25.zip -d /opt/pentaho`
+
+3. Vá até a pasta extraída e dê permissão a todos os arquivos do tipo _.sh_:<br> `sudo chmod 755 *.sh`
+
+4. Execute o PDI com o seguinte comando: <br> `./spoon.sh`
 
 ## MoongoDB
 
