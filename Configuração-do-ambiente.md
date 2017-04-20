@@ -280,6 +280,12 @@ Cheque se a configuração foi executada com sucesso. Execute o comando abaixo e
 5. `ssh slave-2`
 6. `exit ( fazendo logout)`
 
+### Testando Hadoop
+Colocaremos em ação o poder de processamento do Hadoop, para tal usaremos uma aplicação já existente no ambiente instalado. Se trata de um contador de palavras, carregaremos um arquivo no sistema de arquivos hadoop (HDFS) e em seguida executaremos a aplicação.
+
+Para dar início, efetue o download o arquivo contendo uma grande quantidade de palavras. No link selecione uma data e na tela seguinte baixe um dos arquivos que está no formato _txt_. <br>
+https://dumps.wikimedia.org/frwiki/
+
 
 
 
@@ -290,8 +296,9 @@ Cheque se a configuração foi executada com sucesso. Execute o comando abaixo e
 
 Referências:
 ...
-https://wiki.apache.org/hadoop
-http://www.scratchtoskills.com/install-hadoop-2-7-2-on-ubuntu-15-10-single-node-cluster/
+https://wiki.apache.org/hadoop <br>
+http://www.scratchtoskills.com/install-hadoop-2-7-2-on-ubuntu-15-10-single-node-cluster/ <br>
+https://www.vivaolinux.com.br/artigo/Tutorial-hadoop-Guia-pratico-de-um-cluster-com-3-computadores <br>
 Livro: Analítica de dados com Hadoop
 
 
