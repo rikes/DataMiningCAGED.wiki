@@ -9,3 +9,6 @@ http://leafletjs.com/examples.html
 
 Biblioteca de Graficos Echarts<br>
 https://ecomfe.github.io/echarts/doc/example-en.html
+
+Tutorial Hadoop com postgres<br>
+http://hadoopdb.sourceforge.net/guide/
