@@ -299,7 +299,7 @@ Referências:
 https://wiki.apache.org/hadoop <br>
 http://www.scratchtoskills.com/install-hadoop-2-7-2-on-ubuntu-15-10-single-node-cluster/ <br>
 https://www.vivaolinux.com.br/artigo/Tutorial-hadoop-Guia-pratico-de-um-cluster-com-3-computadores <br>
-Livro: Analítica de dados com Hadoop
+Livro: [Analítica de dados com Hadoop](http://shop.oreilly.com/product/0636920035275.do)
 
 
 
