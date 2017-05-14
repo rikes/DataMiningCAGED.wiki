@@ -32,6 +32,9 @@ Depois de instalar o Java 8 e os repositórios do Ubuntu, faremos o download do 
 
 3. Vá até a pasta extraída e dê permissão a todos os arquivos do tipo _.sh_:<br> `sudo chmod 755 *.sh`
 
+4. Antes de executar atualize instale a biblioteca _libwebkitgtk_ e atualize seus repositórios:<br>
+`sudo apt-get install libwebkitgtk-1.0-0 && sudo apt-get update`
+
 4. Execute o PDI na pasta de instalação (/opt/pentaho/-data-integration) com o seguinte comando: <br> `./spoon.sh`
 
 ## MoongoDB
