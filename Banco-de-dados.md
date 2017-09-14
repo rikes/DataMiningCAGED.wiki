@@ -1,8 +1,10 @@
-# Aplicações para armazenagem e processamento de dados
+## Aplicações para armazenagem e processamento de dados
 
 Nos próximos passos irei abordar como configurei meu ambiente com **Pentaho kettle** para extrair dados das fontes utdilizadas, inserindo-os em uma base de dados MySQL e MongoDB.
 
-## Instalando o JAVA 8
+<!-- more -->
+
+### Instalando o JAVA 8
 
 O Pentaho foi desenvolvido na plataforma Java, para a versão que iremos utilizar do Kettle precisamos ter a versão mais recente do Java 8 instalado, para isso vamos atualizar nossos repositórios e instalar a versão mais recente do Java.
 Lembrando que o Ubuntu não tem mais o Oracle JDK em seus repositórios, por se tratar de um código proprietário, portanto, instalaremos a _OpenJDK_.
@@ -22,7 +24,7 @@ Lembrando que o Ubuntu não tem mais o Oracle JDK em seus repositórios, por se 
 7. Verifique se foi configurada com sucesso:<br>  `echo $JAVA_HOME`
 
 
-## Pentaho Data Integration (Kettle)
+### Pentaho Data Integration (Kettle)
 
 Depois de instalar o Java 8 e os repositórios do Ubuntu, faremos o download do arquivo em seu [repositório](https://sourceforge.net/projects/pentaho/files/Data%20Integration/). O arquivo que obtemos é semelhante a este: _pdi-ce-7.0.0.0.25.zip_.
 
@@ -37,8 +39,31 @@ Depois de instalar o Java 8 e os repositórios do Ubuntu, faremos o download do 
 
 4. Execute o PDI na pasta de instalação (/opt/pentaho/-data-integration) com o seguinte comando: <br> `./spoon.sh`
 
-## MoongoDB
+### Pentaho BI Server (CE)
 
-## PostgreSQL
+O servidor de BI do Pentaho permite que você acesse seus dados de negócios na forma de painéis, relatórios ou cubos OLAP através de uma interface web adequada. Além disso, fornece uma interface para administrar seus processos de configuração e agendamento de BI.
+A instalação é bem parecida com o PDI, precisamos efetuar o download(versão 7.1 no dia 09/09/2017) em seu [repositório](https://sourceforge.net/projects/pentaho/files/Business%20Intelligence%20Server/7.1/pentaho-server-ce-7.1.0.0-12.zip/download), para darmos continuidade a isntalação:
 
-# 
+1. Extraia o arquivo na pasta _opt/pentaho_:<br> `sudo unzip pentaho-server-ce-7.1.0.0-12.zip -d /opt/pentaho`
+
+2. Vá até a pasta extraída e dê permissão a todos os arquivos do tipo _.sh_:<br> `sudo chmod 755 *.sh`
+
+3. Inicie a aplicação junto ao servidor Tomcat: <br>  `sudo ./start-pentaho.sh`
+
+***
+
+#### Problemas encontrados
+
+Bom, tive vários problemas ao instalar esta aplicação, então segue algumas dicas:
+
+- Caso você já tenha o Tomcat instalado, será necessário desinstala-lo completamente. Inclusive apagando seu usuário e o arquivo de serviço(_tomcat.service_). É possível aproveitar a instalação do seu tomcat ou até mesmo um Jboss, mas não é o que queríamos.
+- Talvez seja necessário criar uma variável de ambiente em relação ao PENTAHO, fique atento ao iniciar a aplicação.
+- Tive muitos problemas com erros de porta já utilizada, a primeira recomedação já resolveria isso, mas ele reclamava de uma outra porta, a **9092**, foi então necessário mudar essa porta e adicionar meu localhost a pasta **/etc/hosts**. Siga esses passos:
+1. Edite a porta para **9093** em <br> `pentaho-solutions/system/GettingStartedDB.properties`
+2. Edite o arquivo **/etc/hosts** adicionando <br> `127.0.0.1 nomeDaSuaMaquina`
+3. Obs: Este é o erro: <br> `Invocation of init method failed; nested exception is org.h2.jdbc.JdbcSQLException: Exception opening port "H2 TCP Server (tcp://localhost:9092)"`
+
+
+### MoongoDB
+
+### PostgreSQL
