@@ -50,6 +50,8 @@ A instalação é bem parecida com o PDI, precisamos efetuar o download(versão 
 
 3. Inicie a aplicação junto ao servidor Tomcat: <br>  `sudo ./start-pentaho.sh`
 
+4. Acessa a página com o usuário já pré-definido: <br> `http://localhost:8080/pentaho/`
+
 ***
 
 #### Problemas encontrados
