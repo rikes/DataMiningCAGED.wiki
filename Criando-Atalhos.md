@@ -4,7 +4,7 @@ O objetivo deste post é apresentar uma ferramenta que facilita a execução dos
 
 ***
 
-1. Precisaremos do gerenciador de janelas da própria Gnome e o **gsku**, que nada mais que a interface sudo do Gnome
+1. Precisaremos do gerenciador de janelas da própria Gnome e o **gksu**, que nada mais que a interface sudo do Gnome
 
 - `sudo apt-get install gnome-panel` <br />
 - `sudo apt-get install gksu` <br />
@@ -24,7 +24,7 @@ O objetivo deste post é apresentar uma ferramenta que facilita a execução dos
 
 3. O programa será exibido e deveremos preencher os campos, apenas o comentário e imagem não são obrigatórios, mas é recomendado seu preenchimento para facilitar a busca.
 
-O detalhe que devemos observar é o campo comando, na qual devemos informar o comando **gsku**, assim executaremos nossa aplicação como root.
+O detalhe que devemos observar é o campo comando, na qual devemos informar o comando **gksu**, assim executaremos nossa aplicação como root.
 
 [![Captura_de_tela_de_2017-10-16_23-13-16.png](https://s5.postimg.org/t8uu52irb/Captura_de_tela_de_2017-10-16_23-13-16.png)](https://postimg.org/image/g4p9sdqpf/) 
 
