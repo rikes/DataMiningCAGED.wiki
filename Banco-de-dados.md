@@ -52,6 +52,48 @@ A instalação é bem parecida com o PDI, precisamos efetuar o download(versão 
 
 4. Acessa a página com o usuário já pré-definido: <br> `http://localhost:8080/pentaho/`
 
+### PostgreSQL
+
+As principais motivações para escolha do PostgreSQL como nosso SGBD vem do fato do mesmo ser *open-source* e multiplataforma. Além disso outras características fazem dele uma ótima escolha em relação ao propósito do trabalho:
+
+* Totalmente gratuito;
+* Evolução constante;
+* Codificação padrão *UTF-8*;
+* Otimizado para aplicações complexas.
+
+Em nosso ambiente está instalado as versões **9.6** e **10**.
+Instalação:
+1. Atualizar repositório: `sudo apt-get update`
+2. Instalar os pacotes do postgres: `sudo apt-get install postgresql postgresql-contrib`
+3. Com isso o SGBD já foi instalado, além disso um usuário chamado *postgres* foi criado afim de administrar o BD. Alterne sua conta para acessar o servidor: `sudo -i -u postgres`
+4. Acesse o prompt comando do postgres: `psql`
+5. Podemos acessar o servidor alterar o usuário: `sudo -u postgres psql`
+
+Obs.: Por padrão a senha é o mesmo nome de usuário ou '*admin*'
+
+### DBeaver
+
+A motivação para escolha do DBeaver como gerenciador visual do nosso SGBD foi primeiramente uma alternativa ao modesto PgAdmin, que mesmo em versões mais recentes ainda não conta com recursos mais recentes, digno de um grande SGBD. O PgAdmin funciona? Sim, ele funciona. Possui recursos interessantes? Pouquíssimos! 
+Usar o PgAdmin para escrever suas consultas SQL, é similar ao utilizar o notepad++. Podemos fazer isso, mas há alternativas...
+
+O **DBeaver** é uma IDE *open-source* e gratuito. Possui os seguintes recursos na qual disparam na frente de seus concorrentes:
+
+* Fácil instalação;
+* Interface bem trabalhada;
+* Ótimo visualizador de dados;
+* Aba '*Data*' com os dados contido naquela tabela;
+* Classificação dos dados de acordo com a coluna escolhida;
+* CRUD no visualizar de dados;
+* Diagramas ER;
+* Auto-Formatação;
+* Preenchimento automático de suas *querys*;
+* Multiplataforma;
+* E muito mais...
+
+A instalação é muito simples, você pode obter mais informações no site deles.
+
+https://github.com/dbeaver/dbeaver/
+
 ***
 
 #### Problemas encontrados
@@ -64,8 +106,3 @@ Bom, tive vários problemas ao instalar esta aplicação, então segue algumas d
 1. Edite a porta para **9093** em <br> `pentaho-solutions/system/GettingStartedDB.properties`
 2. Edite o arquivo **/etc/hosts** adicionando <br> `127.0.0.1 nomeDaSuaMaquina`
 3. Obs: Este é o erro: <br> `Invocation of init method failed; nested exception is org.h2.jdbc.JdbcSQLException: Exception opening port "H2 TCP Server (tcp://localhost:9092)"`
-
-
-### MoongoDB
-
-### PostgreSQL
